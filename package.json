@@ -58,7 +58,10 @@
     "**/jest-config/glob/minimatch": "^11.0.1",
     "**/jest-runtime/glob/minimatch": "^11.0.1",
     "**/test-exclude/glob/minimatch": "^11.0.1",
-    "**/cacache/glob/minimatch": "^11.0.1"
+    "**/cacache/glob/minimatch": "^11.0.1",
+    "**/@jest/reporters/glob": "^14.0.6",
+    "**/jest-config/glob": "^14.0.6",
+    "**/jest-runtime/glob": "^14.0.6"
   },
   "devDependencies": {
     "@babel/core": "^7.29.13",
