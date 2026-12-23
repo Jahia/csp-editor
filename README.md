@@ -96,6 +96,7 @@ csp-editor/
 │           └── en.json
 ├── package.json
 ├── vite.config.ts                          # Vite build and Vitest config
+├── babel.config.cjs                        # Babel config for ESLint only
 └── pom.xml
 ```
 

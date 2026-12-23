@@ -36,6 +36,11 @@
     "@jahia/moonstone": "^2.21.1"
   },
   "devDependencies": {
+    "@babel/core": "^7.29.13",
+    "@babel/eslint-parser": "^7.29.13",
+    "@babel/plugin-syntax-dynamic-import": "^7.8.3",
+    "@babel/preset-env": "^7.24.4",
+    "@babel/preset-react": "^7.24.1",
     "@jahia/eslint-config": "2.2.0",
     "@jahia/ui-extender": "2.0.0",
     "@jahia/vite-federation-plugin": "^0.2.1",
