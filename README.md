@@ -17,7 +17,7 @@ This module is a companion to the [content-security-policy](https://github.com/J
 
 | Dependency | Version | Notes |
 |---|---|---|
-| Jahia | ≥ 8.2.2.1 | |
+| Jahia | ≥ 8.2.3.11 | |
 | [content-security-policy](https://github.com/Jahia/content-security-policy) module | any | Soft runtime dependency: the CSP fieldset overrides only take effect when both the content-security-policy module (defines the mixins) and csp-editor are enabled on a site. |
 
 ## License
