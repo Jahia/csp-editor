@@ -49,9 +49,6 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
-      # Babel 8 needs Node >=22.18 and drops @babel/plugin-syntax-dynamic-import used by the webpack build
-      - dependency-name: "@babel/*"
-        update-types: ["version-update:semver-major"]
       # eslint 10 is flat-config only; @jahia/eslint-config depends on eslint ^8
       - dependency-name: "eslint"
         update-types: ["version-update:semver-major"]

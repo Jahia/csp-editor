@@ -1,8 +1,8 @@
 /**
  * D1(a) — SCSS source-contract test (SUPPORT-646 gap list Tier 4, item 9).
  *
- * jest.config.js maps `\.(scss|css)$` to identity-obj-proxy (line 17-18), so no
- * real CSS value ever reaches jsdom in a component test — this is exactly why
+ * Vitest does not process stylesheets in component tests (vite.config.js leaves
+ * `test.css` off), so no real CSS value ever reaches jsdom in a component test — this is exactly why
  * this check is done by reading the SCSS file as raw text instead.
  *
  * This locks in TODAY'S actual `.editorWrapper` shape as a deliberate tripwire
@@ -16,10 +16,11 @@
  * choice about which side (code or docs) to reconcile, not a silent pass.
  */
 
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
+import {fileURLToPath} from 'url';
 
-const scssPath = path.join(__dirname, 'CspPolicyEditor.scss');
+const scssPath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'CspPolicyEditor.module.scss');
 const scssSource = fs.readFileSync(scssPath, 'utf8');
 
 /**
@@ -35,7 +36,7 @@ const scssSource = fs.readFileSync(scssPath, 'utf8');
 const extractRuleBlock = (source, selector) => {
     const selectorIndex = source.indexOf(`${selector} {`);
     if (selectorIndex === -1) {
-        throw new Error(`Selector "${selector}" not found in CspPolicyEditor.scss`);
+        throw new Error(`Selector "${selector}" not found in CspPolicyEditor.module.scss`);
     }
 
     const openBraceIndex = source.indexOf('{', selectorIndex);

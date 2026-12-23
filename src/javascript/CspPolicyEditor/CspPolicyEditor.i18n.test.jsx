@@ -2,7 +2,7 @@
  * F9 — real i18n wiring test (SUPPORT-646 gap list Tier 3, item 8).
  *
  * Deliberately lives in its OWN file, separate from CspPolicyEditor.test.jsx.
- * That file's module-level `jest.mock('react-i18next', ...)` (its `t` simply
+ * That file's module-level `vi.mock('react-i18next', ...)` (its `t` simply
  * echoes `defaultValue` back, CspPolicyEditor.test.jsx:7-9) would silently
  * shadow a real i18next import if this test were added there instead — every
  * assertion would then resolve against the mock's hardcoded fallback strings,
@@ -14,8 +14,10 @@
  * only react-i18next/i18next are "real" in this file.
  */
 
-jest.mock('@jahia/moonstone', () => {
-    const React = require('react');
+import {vi} from 'vitest';
+
+vi.mock('@jahia/moonstone', async () => {
+    const {default: React} = await import('react');
     return {
         Button: React.forwardRef(({label, onClick}, ref) => (
             <button ref={ref} type="button" onClick={onClick}>{label}</button>

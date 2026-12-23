@@ -2,7 +2,7 @@ import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import PropTypes from 'prop-types';
 import {useTranslation} from 'react-i18next';
 import {Button} from '@jahia/moonstone';
-import styles from './CspPolicyEditor.scss';
+import styles from './CspPolicyEditor.module.scss';
 
 const FullscreenIcon = () => (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">

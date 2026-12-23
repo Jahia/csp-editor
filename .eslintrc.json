@@ -1,6 +1,14 @@
 {
   "root": true,
   "extends": "@jahia",
+  "parserOptions": {
+    "requireConfigFile": false,
+    "babelOptions": {
+      "presets": [
+        "@babel/preset-react"
+      ]
+    }
+  },
   "settings": {
     "react": {
       "version": "detect"

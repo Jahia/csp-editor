@@ -1,15 +1,17 @@
 /**
  * Tests for CspPolicyEditor.jsx
  *
- * Mocks must be declared before any imports so Jest hoists them correctly.
+ * Mocks must be declared before any imports so Vitest hoists them correctly.
  */
 
-jest.mock('react-i18next', () => ({
+import {vi} from 'vitest';
+
+vi.mock('react-i18next', () => ({
     useTranslation: () => ({t: (key, defaultValue) => defaultValue ?? key})
 }));
 
-jest.mock('@jahia/moonstone', () => {
-    const React = require('react');
+vi.mock('@jahia/moonstone', async () => {
+    const {default: React} = await import('react');
     return {
         Button: React.forwardRef(({label, onClick}, ref) => (
             <button ref={ref} type="button" onClick={onClick}>{label}</button>
@@ -366,7 +368,7 @@ describe('CspPolicyEditor', () => {
     // --- onChange ---
 
     test('typing fires onChange with the new value', async () => {
-        const handleChange = jest.fn();
+        const handleChange = vi.fn();
         render(<CspPolicyEditor value="" onChange={handleChange}/>);
         const textarea = screen.getByLabelText('Content Security Policy');
         fireEvent.change(textarea, {target: {value: 'default-src \'self\''}});
@@ -380,7 +382,7 @@ describe('CspPolicyEditor', () => {
     });
 
     test('onChange is called with the exact string typed', async () => {
-        const handleChange = jest.fn();
+        const handleChange = vi.fn();
         render(<CspPolicyEditor value="" onChange={handleChange}/>);
         const textarea = screen.getByLabelText('Content Security Policy');
         fireEvent.change(textarea, {target: {value: 'hello world'}});
@@ -590,7 +592,7 @@ describe('CspPolicyEditor', () => {
         expect(screen.getByRole('button', {name: 'Exit fullscreen'})).toBeInTheDocument();
 
         const realFocus = HTMLElement.prototype.focus;
-        const fallbackFocusSpy = jest.fn(function (...args) {
+        const fallbackFocusSpy = vi.fn(function (...args) {
             return realFocus.apply(this, args);
         });
         let readCount = 0;
