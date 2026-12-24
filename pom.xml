@@ -4,7 +4,7 @@
     <parent>
         <artifactId>jahia-modules</artifactId>
         <groupId>org.jahia.modules</groupId>
-        <version>8.2.2.1</version>
+        <version>8.2.3.11</version>
     </parent>
     <groupId>org.jahia.community</groupId>
     <artifactId>csp-editor</artifactId>
@@ -21,11 +21,11 @@
     </scm>
 
     <properties>
-        <jahia-depends>default,jcontent</jahia-depends>
+        <jahia-depends>default,jcontent,app-shell=4.1</jahia-depends>
         <jahia.plugin.version>6.13</jahia.plugin.version>
         <require-capability>osgi.extender;filter:="(osgi.extender=org.jahia.bundles.blueprint.extender.config)"</require-capability>
-        <yarn.arguments>build:production</yarn.arguments>
-        <!-- Include the hand-written React source in SonarQube analysis (the webpack
+        <yarn.arguments>build</yarn.arguments>
+        <!-- Include the hand-written React source in SonarQube analysis (the Vite
              output and generated BOM under apps/ are excluded as build artifacts).
              *.test.jsx files are classified as test sources so their repetitive
              assertion blocks are not counted as production duplication. -->
@@ -169,7 +169,7 @@
         <profile>
             <id>dev</id>
             <properties>
-                <yarn.arguments>webpack</yarn.arguments>
+                <yarn.arguments>build</yarn.arguments>
             </properties>
         </profile>
     </profiles>

@@ -17,9 +17,10 @@ repository.xml.generated
 # Node / Yarn
 node
 node_modules
-.yarn
+.yarn/*
+!.yarn/releases
 
-# Webpack output (generated from src/javascript/)
+# Vite output (generated from src/javascript/)
 src/main/resources/javascript/apps/
 
 # Jest coverage output
@@ -30,3 +31,6 @@ coverage
 
 release.properties
 pom.xml.releaseBackup
+
+# Vite / Module Federation temporary files
+.__*

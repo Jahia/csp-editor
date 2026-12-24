@@ -1,19 +1,21 @@
 /**
  * Tests for init.js — the selectorType-registration glue consumed by a hosting
- * Jahia UI via Module Federation (see webpack.config.js's `init` exposed module).
+ * Jahia UI via Module Federation (see vite.config.js's `./init` exposed module).
  *
  * F1 (SUPPORT-646 gap list, Tier 3): no test file for init.js existed before this.
  *
  * init.js has a MODULE-LEVEL side effect (`window.jahia.i18n.loadNamespaces('csp-editor')`,
  * init.js:4) that runs at import time, before `window.jahia` is guaranteed to exist in a
  * real host. To capture that call under test, `window.jahia` must be stubbed BEFORE the
- * module is imported, and each test needs a fresh module registry (jest.resetModules +
- * jest.isolateModules) so the import-time side effect actually re-fires per test rather
- * than being cached from a previous require.
+ * module is imported, and each test needs a fresh module registry (vi.resetModules +
+ * dynamic import) so the import-time side effect actually re-fires per test rather
+ * than being cached from a previous import.
  */
 
-jest.mock('@jahia/ui-extender', () => ({
-    registry: {add: jest.fn()}
+import {vi} from 'vitest';
+
+vi.mock('@jahia/ui-extender', () => ({
+    registry: {add: vi.fn()}
 }));
 
 describe('init.js — registerCspPolicyEditor (F1)', () => {
@@ -22,19 +24,17 @@ describe('init.js — registerCspPolicyEditor (F1)', () => {
     let registerCspPolicyEditor;
     let CspPolicyEditor;
 
-    beforeEach(() => {
-        jest.resetModules();
-        loadNamespaces = jest.fn();
+    beforeEach(async () => {
+        vi.resetModules();
+        loadNamespaces = vi.fn();
         window.jahia = {i18n: {loadNamespaces}};
 
-        jest.isolateModules(() => {
-            // Deliberately dynamic requires: must import after window.jahia is
-            // stubbed above, and inside an isolated module registry so init.js's
-            // module-level side effect (loadNamespaces) re-fires per test.
-            registryAdd = require('@jahia/ui-extender').registry.add;
-            registerCspPolicyEditor = require('./init').default;
-            ({CspPolicyEditor} = require('./CspPolicyEditor/CspPolicyEditor'));
-        });
+        // Deliberately dynamic imports: must import after window.jahia is
+        // stubbed above, and after vi.resetModules() so init.js's
+        // module-level side effect (loadNamespaces) re-fires per test.
+        registryAdd = (await import('@jahia/ui-extender')).registry.add;
+        registerCspPolicyEditor = (await import('./init')).default;
+        ({CspPolicyEditor} = await import('./CspPolicyEditor/CspPolicyEditor'));
     });
 
     afterEach(() => {

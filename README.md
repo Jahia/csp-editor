@@ -17,7 +17,7 @@ This module is a companion to the [content-security-policy](https://github.com/J
 
 | Dependency | Version | Notes |
 |---|---|---|
-| Jahia | ≥ 8.2.2.1 | |
+| Jahia | ≥ 8.2.3.11 | |
 | [content-security-policy](https://github.com/Jahia/content-security-policy) module | any | Soft runtime dependency: the CSP fieldset overrides only take effect when both the content-security-policy module (defines the mixins) and csp-editor are enabled on a site. |
 
 ## License
@@ -72,21 +72,20 @@ yarn watch
 mvn clean install
 ```
 
-The Maven build uses `frontend-maven-plugin` to install Node and Yarn locally (under `./node/`) and run the webpack bundle automatically — no global Node or Yarn installation required.
+The Maven build uses `frontend-maven-plugin` to install Node and Yarn locally (under `./node/`) and run the Vite build automatically — no global Node or Yarn installation required.
 
 ## Project structure
 
 ```
 csp-editor/
 ├── src/
-│   ├── javascript/                         # React source (webpack entry point)
+│   ├── javascript/                         # React source (Vite entry point)
 │   │   ├── init.js                         # Registers the CspPolicyEditor selectorType
-│   │   ├── index.js                        # Experimental app-shell bootstrap (internal use)
 │   │   └── CspPolicyEditor/
 │   │       ├── CspPolicyEditor.jsx         # React component with syntax highlighting
-│   │       └── CspPolicyEditor.scss        # Scoped styles + highlight colours
+│   │       └── CspPolicyEditor.module.scss # Scoped styles + highlight colours
 │   └── main/resources/
-│       ├── javascript/apps/                # Webpack output (gitignored)
+│       ├── javascript/apps/                # Vite output (gitignored)
 │       ├── META-INF/
 │       │   ├── definitions.cnd
 │       │   └── jahia-content-editor-forms/
@@ -96,9 +95,8 @@ csp-editor/
 │       └── javascript/locales/
 │           └── en.json
 ├── package.json
-├── webpack.config.js
-├── jest.config.js
-├── babel.config.js
+├── vite.config.ts                          # Vite build and Vitest config
+├── babel.config.cjs                        # Babel config for ESLint only
 └── pom.xml
 ```
 
@@ -106,7 +104,7 @@ csp-editor/
 
 ### selectorType registration
 
-`src/javascript/init.js` is the module's entry point: it is exposed as `./init` by the webpack Module Federation config and invoked automatically by Jahia's app-shell when the remote loads. It imports `CspPolicyEditor` from the component module, loads i18n namespaces, and registers the selectorType via the `@jahia/ui-extender` registry:
+`src/javascript/init.js` is the module's entry point: it is exposed as `./init` by the Module Federation config of `vite.config.ts` and invoked automatically by Jahia's app-shell when the remote loads. It imports `CspPolicyEditor` from the component module, loads i18n namespaces, and registers the selectorType via the `@jahia/ui-extender` registry:
 
 ```js
 import {registry} from '@jahia/ui-extender';
@@ -151,8 +149,8 @@ All colours are WCAG AAA compliant and remain accessible in high-contrast and fo
 ### Unit and component tests
 
 ```bash
-yarn test                # Run Jest with coverage (80% threshold)
-yarn tdd                 # Run Jest in watch mode
+yarn test                # Run Vitest with coverage (80% threshold)
+yarn tdd                 # Run Vitest in watch mode
 ```
 
 Tests cover:

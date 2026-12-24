@@ -12,10 +12,11 @@
  * README's "no hard dependency" claim, or revert the pom.xml change).
  */
 
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
+import {fileURLToPath} from 'url';
 
-const pomPath = path.join(__dirname, '..', '..', 'pom.xml');
+const pomPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'pom.xml');
 const pomSource = fs.readFileSync(pomPath, 'utf8');
 
 describe('pom.xml — no hard dependency on content-security-policy (F11a)', () => {

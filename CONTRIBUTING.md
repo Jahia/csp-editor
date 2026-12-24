@@ -4,9 +4,9 @@ Thank you for your interest in contributing to csp-editor!
 
 ## Prerequisites
 
-- **Node 22** (or compatible) and **Yarn 1.x** (classic)
+- **Node 22** (or compatible) and **Yarn 4** (the repository pins it in `.yarnrc.yml`)
   - If running Maven: the build automatically installs Node and Yarn locally via `frontend-maven-plugin`, so no global installation is required.
-  - If running Yarn directly: install Node 22 and Yarn 1.x globally, or use nvm/asdf to manage versions.
+  - If running Yarn directly: install Node 22.12 or later; any global Yarn delegates to the version pinned in `.yarnrc.yml`.
 
 ## Setup
 
@@ -27,7 +27,7 @@ yarn test
 yarn watch
 ```
 
-The webpack dev build will rebuild on every file change. Output is written to `src/main/resources/javascript/apps/`.
+The Vite build will rebuild on every file change. Output is written to `src/main/resources/javascript/apps/`.
 
 ### Linting
 
@@ -41,8 +41,8 @@ Linting gates both pre-commit (if husky is installed locally) and CI. Fix issues
 ### Testing
 
 ```bash
-yarn test                # Run Jest with coverage (80% threshold enforced)
-yarn tdd                 # Run Jest in watch mode for development
+yarn test                # Run Vitest with coverage (80% threshold enforced)
+yarn tdd                 # Run Vitest in watch mode for development
 ```
 
 Tests must pass and maintain 80% coverage. The test suite covers:
