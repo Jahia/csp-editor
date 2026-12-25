@@ -80,6 +80,7 @@
   },
   "resolutions": {
     "strip-ansi": "^6.0.1",
-    "string-width": "^4.2.3"
+    "string-width": "^4.2.3",
+    "@typescript-eslint/typescript-estree/minimatch": "^11.0.5"
   }
 }
